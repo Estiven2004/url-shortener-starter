@@ -1,0 +1,34 @@
+variable "project_id" {
+  description = "ID del proyecto de Google Cloud"
+  type        = string
+}
+
+variable "region" {
+  description = "Region donde se despliega todo"
+  type        = string
+  default     = "us-central1"
+}
+
+variable "evaluator_email" {
+  description = "Cuenta del evaluador (solo viewer y projectDeleter)"
+  type        = string
+  default     = "vdrestrepot@unal.edu.co"
+}
+
+variable "teammates" {
+  description = "Correos del equipo que reciben roles/owner (opcional)"
+  type        = list(string)
+  default     = []
+}
+
+variable "backend_image" {
+  description = "Imagen del backend. Por defecto una imagen de prueba publica"
+  type        = string
+  default     = "us-docker.pkg.dev/cloudrun/container/hello"
+}
+
+variable "frontend_image" {
+  description = "Imagen del frontend. Por defecto una imagen de prueba publica"
+  type        = string
+  default     = "us-docker.pkg.dev/cloudrun/container/hello"
+}

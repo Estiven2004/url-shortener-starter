@@ -1,7 +1,7 @@
 variable "project_id" {
   description = "ID del proyecto de Google Cloud"
   type        = string
-  default = "url-shortener-20262"
+  default     = "url-shortener-20262"
 }
 
 variable "region" {
@@ -25,11 +25,11 @@ variable "teammates" {
 variable "backend_image" {
   description = "Imagen del backend. Por defecto una imagen de prueba publica"
   type        = string
-  default     = "us-docker.pkg.dev/cloudrun/container/hello"
+  default     = "us-central1-docker.pkg.dev/url-shortener-20262/acortador/backend:0fe3f6b"
 }
 
 variable "frontend_image" {
   description = "Imagen del frontend. Por defecto una imagen de prueba publica"
   type        = string
-  default     = "us-docker.pkg.dev/cloudrun/container/hello"
+  default     = "us-central1-docker.pkg.dev/url-shortener-20262/acortador/frontend:0fe3f6b"
 }

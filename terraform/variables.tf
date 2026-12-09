@@ -1,6 +1,7 @@
 variable "project_id" {
   description = "ID del proyecto de Google Cloud"
   type        = string
+  default = "url-shortener-20262"
 }
 
 variable "region" {

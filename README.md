@@ -340,3 +340,5 @@ Al terminar la evaluación, el proyecto se borra (sección 5).
 ## 8. Uso de la IA
 
 **Partes del trabajo:** en la infraestructura del proyecto, Claude generó los borradores iniciales de los archivos de Terraform, que el equipo adaptó con los valores reales del proyecto y validó con `terraform plan`. También se usó para orientar la corrección de errores durante el despliegue y los ajustes posteriores al autocalificador. La herramienta no tuvo acceso al proyecto de Google Cloud: los comandos de despliegue los ejecutó el equipo manualmente.
+
+**Código y pipeline:** se usó Claude Code para sacar los secretos del código, actualizar las dependencias vulnerables, escribir el workflow de GitHub Actions (lint, secretos, dependencias y build) y configurar `.gitleaksignore`. Con aprobación del equipo, la herramienta ejecutó las pruebas, hizo los commits y gestionó los pull requests. También corrió el autocalificador, que consultó el proyecto de Google Cloud en modo lectura.

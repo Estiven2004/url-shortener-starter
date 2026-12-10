@@ -16,7 +16,7 @@ DB_USER = os.environ.get("DB_USER", "shortener")
 
 ALPHABET = string.ascii_letters + string.digits
 
-app = FastAPI(title="URL Shortener API")
+app = FastAPI(title="URL Shortener API", docs_url=None, redoc_url=None, openapi_url=None)
 
 
 class LinkIn(BaseModel):
@@ -33,7 +33,7 @@ def get_conn():
 
 def require_shared_secret(x_shared_secret: str = Header(default="")):
     """Solo el frontend conoce este secreto: cualquier otra llamada directa se rechaza."""
-    if not secrets.compare_digest(x_shared_secret, SHARED_SECRET):
+    if not secrets.compare_digest(x_shared_secret.encode(), SHARED_SECRET.encode()):
         raise HTTPException(status_code=401, detail="Secreto inválido")
 
 
@@ -74,6 +74,8 @@ def list_links():
 def create_link(body: LinkIn):
     if not body.url.startswith(("http://", "https://")):
         raise HTTPException(status_code=422, detail="La URL debe empezar por http:// o https://")
+    if not body.url.isprintable():
+        raise HTTPException(status_code=422, detail="La URL contiene caracteres no válidos")
     code = generate_code()
     with get_conn() as conn, conn.cursor() as cur:
         cur.execute("INSERT INTO links (code, url) VALUES (%s, %s)", (code, body.url))

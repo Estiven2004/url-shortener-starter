@@ -11,7 +11,7 @@ BACKEND_URL = os.environ["BACKEND_URL"].rstrip("/")
 
 STATIC_DIR = Path(__file__).parent / "static"
 
-app = FastAPI(title="URL Shortener Web")
+app = FastAPI(title="URL Shortener Web", docs_url=None, redoc_url=None, openapi_url=None)
 
 
 async def call_backend(method: str, path: str, **kwargs) -> httpx.Response | None:

@@ -335,3 +335,8 @@ incluye revisiones adicionales a las de la tabla. Sacar 100 en el autocalificado
 garantiza la nota final.
 
 Al terminar la evaluación, el proyecto se borra (sección 5).
+
+
+## 8. Uso de la IA
+
+**Partes del trabajo:** en la infraestructura del proyecto, Claude generó los borradores iniciales de los archivos de Terraform, que el equipo adaptó con los valores reales del proyecto y validó con `terraform plan`. También se usó para orientar la corrección de errores durante el despliegue y los ajustes posteriores al autocalificador. La herramienta no tuvo acceso al proyecto de Google Cloud: los comandos de despliegue los ejecutó el equipo manualmente.

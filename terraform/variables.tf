@@ -25,11 +25,11 @@ variable "teammates" {
 variable "backend_image" {
   description = "Imagen del backend. Por defecto una imagen de prueba publica"
   type        = string
-  default     = "us-central1-docker.pkg.dev/url-shortener-20262/acortador/backend:0fe3f6b"
+  default     = "us-central1-docker.pkg.dev/url-shortener-20262/acortador/backend:63b367b"
 }
 
 variable "frontend_image" {
   description = "Imagen del frontend. Por defecto una imagen de prueba publica"
   type        = string
-  default     = "us-central1-docker.pkg.dev/url-shortener-20262/acortador/frontend:0fe3f6b"
+  default     = "us-central1-docker.pkg.dev/url-shortener-20262/acortador/frontend:63b367b"
 }

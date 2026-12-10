@@ -5,6 +5,7 @@ __pycache__/
 .terraform/
 *.tfstate
 *.tfstate.*
+*.tfvars
 .pytest_cache/
 .ruff_cache/
 crash.log
